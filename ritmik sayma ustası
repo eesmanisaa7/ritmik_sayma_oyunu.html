@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<title>Ritmik Sayma Adası</title>
+<style>
+body {
+    font-family: Arial, sans-serif;
+    background: linear-gradient(#b3e5fc, #e1f5fe);
+    text-align: center;
+    padding: 20px;
+}
+.card {
+    background: white;
+    padding: 20px;
+    margin: auto;
+    width: 60%;
+    border-radius: 10px;
+    box-shadow: 0 0 10px #999;
+}
+button {
+    padding: 10px 20px;
+    margin: 10px;
+    font-size: 16px;
+    cursor: pointer;
+}
+.correct {
+    color: green;
+    font-size: 22px;
+}
+.wrong {
+    color: red;
+    font-size: 18px;
+}
+</style>
+</head>
+
+<body>
+
+<h1>🎮 Ritmik Sayma Adası</h1>
+<h3 id="level"></h3>
+
+<div class="card">
+    <p id="question"></p>
+    <div id="answers"></div>
+    <p id="feedback"></p>
+    <button onclick="nextQuestion()">Devam Et</button>
+</div>
+
+<script>
+let current = 0;
+
+const questions = [
+/* BÖLÜM A */
+{
+q: "10, 20, 30, __, 50 dizisinde boş olan sayı nedir?",
+options: ["35", "40", "45"],
+answer: "40",
+explain: "Bu dizide sayılar 10'ar artıyor."
+},
+{
+q: "80'den başlayarak 10'ar geri sayarsak hangisi gelir?",
+options: ["60", "70", "50"],
+answer: "70",
+explain: "80'den 10 çıkarırsak 70 olur."
+},
+{
+q: "2'şer ritmik saymada hangisi doğrudur?",
+options: ["2-4-6-8", "2-5-8", "1-3-6"],
+answer: "2-4-6-8",
+explain: "Her adımda 2 ekleniyor."
+},
+
+/* BÖLÜM B */
+{
+q: "20 içinde 2'şer say: 2, 4, 6, __",
+options: ["7", "8", "9"],
+answer: "8",
+explain: "6'dan sonra 2 eklenir: 8."
+},
+{
+q: "30 içinde 3'er say: 3, 6, 9, __",
+options: ["10", "11", "12"],
+answer: "12",
+explain: "Her adımda 3 artıyor."
+},
+{
+q: "40, 36, __ dizisi nasıl devam eder?",
+options: ["34", "32", "30"],
+answer: "32",
+explain: "4'er geri sayılıyor."
+},
+{
+q: "5, 10, 15, __",
+options: ["18", "20", "25"],
+answer: "20",
+explain: "Bu dizide 5'er artış var."
+},
+
+/* BÖLÜM C */
+{
+q: "10, 15, 20, 25 dizisinin kuralı nedir?",
+options: ["5'er artıyor", "10'ar artıyor", "2'şer artıyor"],
+answer: "5'er artıyor",
+explain: "Her sayı bir öncekinden 5 fazla."
+},
+{
+q: "Aşağıdakilerden hangisi aynı örüntüdür?",
+options: ["2-4-6", "5-10-15", "1-3-6"],
+answer: "5-10-15",
+explain: "5'er artan örüntüdür."
+},
+{
+q: "20, 15, 10, __ dizisi nasıl devam eder?",
+options: ["8", "5", "12"],
+answer: "5",
+explain: "5'er geri sayılıyor."
+}
+];
+
+function loadQuestion() {
+    document.getElementById("feedback").innerHTML = "";
+    document.getElementById("level").innerText =
+        current < 3 ? "Bölüm 1: Yüzlük Tablo" :
+        current < 7 ? "Bölüm 2: Ritmik Sayma" :
+        "Bölüm 3: Örüntü Ustası";
+
+    document.getElementById("question").innerText = questions[current].q;
+    let answersDiv = document.getElementById("answers");
+    answersDiv.innerHTML = "";
+
+    questions[current].options.forEach(opt => {
+        let btn = document.createElement("button");
+        btn.innerText = opt;
+        btn.onclick = () => checkAnswer(opt);
+        answersDiv.appendChild(btn);
+    });
+}
+
+function checkAnswer(selected) {
+    let feedback = document.getElementById("feedback");
+    if (selected === questions[current].answer) {
+        feedback.innerHTML = "🎉 <span class='correct'>Harika! Süpersin!</span>";
+    } else {
+        feedback.innerHTML =
+        "❌ <span class='wrong'>Yanlış.</span><br>" +
+        "📌 Neden? " + questions[current].explain +
+        "<br>🔁 Tekrar deneyelim!";
+    }
+}
+
+function nextQuestion() {
+    if (current < questions.length - 1) {
+        current++;
+        loadQuestion();
+    } else {
+        document.querySelector(".card").innerHTML =
+        "<h2>🏆 Tebrikler!</h2><p>Ritmik Sayma Adası'nı tamamladın!</p>";
+    }
+}
+
+loadQuestion();
+</script>
+
+</body>
+</html>
